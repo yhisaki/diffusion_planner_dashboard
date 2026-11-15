@@ -14,9 +14,11 @@ POSE_KEYS = frozenset(
         "neighbor_agents_past",
         "neighbor_agents_future",
         "goal_pose",
+        "route_waypoints",
     }
 )
-LANE_KEYS = frozenset({"lanes", "route_lanes"})
+# Lane points store the left and right boundary points: [left_x, left_y, right_x, right_y].
+LANE_KEYS = frozenset({"lanes"})
 POINT_KEYS = frozenset({"intersection_area", "stop_lines", "road_borders"})
 COORDINATE_KEYS = POSE_KEYS | LANE_KEYS | POINT_KEYS
 
@@ -36,8 +38,8 @@ def _valid_points(key: str, array: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         features = array[..., :4]
         points = array[..., :2]
     elif key in LANE_KEYS:
-        features = array
-        points = array[..., :2]
+        features = np.repeat(array[..., None, :], 2, axis=-2)
+        points = array.reshape(*array.shape[:-1], 2, 2)
     else:
         features = array
         points = array

@@ -13,10 +13,11 @@ import pyarrow.parquet as pq
 from numpy.typing import NDArray
 
 from diffusion_planner.data.h5_layout import PACKED_DATASET
+from diffusion_planner.version import (
+    DATASET_FORMAT_NAME,
+    SUPPORTED_DATASET_FORMAT_VERSIONS,
+)
 
-H5_FORMAT = "diffusion_planner_frame_dataset"
-# Version 5 only adds the ego pose to metadata/, so version 4 shards still load.
-H5_FORMAT_VERSIONS = frozenset({6})
 PARQUET_REQUIRED_COLUMNS = frozenset({"h5_path", "frame_index", "frame_time_ns"})
 
 hdf5plugin.register(filters="zstd")
@@ -195,9 +196,10 @@ def _combined_array(table: pa.Table, name: str) -> pa.Array:
 
 
 def _validate_h5(file: h5py.File, path: Path) -> None:
-    if file.attrs.get("format") != H5_FORMAT:
+    if file.attrs.get("format") != DATASET_FORMAT_NAME:
         raise ValueError(f"Unexpected H5 format: {path}")
-    if int(file.attrs.get("format_version", -1)) not in H5_FORMAT_VERSIONS:
+    format_version = int(file.attrs.get("format_version", -1))
+    if format_version not in SUPPORTED_DATASET_FORMAT_VERSIONS:
         raise ValueError(f"Unsupported H5 format version: {path}")
     # Frame tensors are packed in one dataset, or one dataset per tensor in older shards.
     has_frames = PACKED_DATASET in file or "frames" in file

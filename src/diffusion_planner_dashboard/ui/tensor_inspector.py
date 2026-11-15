@@ -32,13 +32,8 @@ _LANE_TYPES = (
     "virtual",
     "zebra_marking",
 )
-_LANE_FIELDS = (
-    "x",
-    "y",
-    "left_offset_x",
-    "left_offset_y",
-    "right_offset_x",
-    "right_offset_y",
+_LANE_FIELDS = ("left_x", "left_y", "right_x", "right_y")
+_LANE_TYPE_FIELDS = (
     *(f"left_type_{name}" for name in _LANE_TYPES),
     *(f"right_type_{name}" for name in _LANE_TYPES),
 )
@@ -70,8 +65,9 @@ _TENSOR_SPECS: dict[str, TensorDisplaySpec] = {
     "lanes": TensorDisplaySpec(
         leading_axes=("lane",), row_axis="point_index", fields=_LANE_FIELDS
     ),
-    "route_lanes": TensorDisplaySpec(
-        leading_axes=("route_lane",), row_axis="point_index", fields=_LANE_FIELDS
+    "lane_types": TensorDisplaySpec(row_axis="lane", fields=_LANE_TYPE_FIELDS),
+    "route_waypoints": TensorDisplaySpec(
+        row_axis="waypoint_index", fields=("x", "y", "cos_yaw", "sin_yaw")
     ),
     "intersection_area": TensorDisplaySpec(
         leading_axes=("intersection_area",),
@@ -87,10 +83,8 @@ _TENSOR_SPECS: dict[str, TensorDisplaySpec] = {
     "lane_traffic_light_past": TensorDisplaySpec(
         leading_axes=("lane",), row_axis="time_index", fields=_TRAFFIC_LIGHT_FIELDS
     ),
-    "route_traffic_light_past": TensorDisplaySpec(
-        leading_axes=("route_lane",),
-        row_axis="time_index",
-        fields=_TRAFFIC_LIGHT_FIELDS,
+    "lane_traffic_light_future": TensorDisplaySpec(
+        leading_axes=("lane",), row_axis="time_index", fields=_TRAFFIC_LIGHT_FIELDS
     ),
     "ego_shape": TensorDisplaySpec(
         fields=("base_link_to_front", "vehicle_length", "vehicle_width", "wheel_base")
@@ -98,9 +92,6 @@ _TENSOR_SPECS: dict[str, TensorDisplaySpec] = {
     "goal_pose": TensorDisplaySpec(fields=_POSE_FIELDS),
     "lanes_speed_limit": TensorDisplaySpec(
         row_axis="lane_index", fields=("speed_limit",)
-    ),
-    "route_lanes_speed_limit": TensorDisplaySpec(
-        row_axis="route_lane_index", fields=("speed_limit",)
     ),
     "turn_indicators": TensorDisplaySpec(row_axis="time_index", fields=("value",)),
     "turn_indicators_future": TensorDisplaySpec(
