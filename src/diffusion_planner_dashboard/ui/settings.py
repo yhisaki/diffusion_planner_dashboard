@@ -62,7 +62,7 @@ def render_plot_options() -> FramePlotOptions:
             "Future footprint interval [steps]",
             min_value=1,
             max_value=40,
-            value=10,
+            value=3,
             disabled=not ego_future_footprints,
         )
         prediction_footprints = st.checkbox("Ego prediction footprints", value=False)
@@ -70,7 +70,7 @@ def render_plot_options() -> FramePlotOptions:
             "Prediction footprint interval [steps]",
             min_value=1,
             max_value=40,
-            value=10,
+            value=3,
             disabled=not prediction_footprints,
         )
         ego_shape = st.checkbox("Ego footprint", value=True)
