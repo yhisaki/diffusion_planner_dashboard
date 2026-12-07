@@ -457,7 +457,7 @@ def _render_augmentation_settings() -> tuple[
             "Lateral offset [m]",
             min_value=-5.0,
             max_value=5.0,
-            value=1.0,
+            value=0.0,
             step=0.1,
             disabled=not enabled,
         )
@@ -467,7 +467,7 @@ def _render_augmentation_settings() -> tuple[
             "Yaw offset [deg]",
             min_value=-30.0,
             max_value=30.0,
-            value=5.0,
+            value=0.0,
             step=0.5,
             disabled=not enabled,
         )
