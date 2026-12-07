@@ -322,29 +322,25 @@ def _augment_frame(
             settings.fix_stop_stopped_ego_search_start_index
         ),
     )
-    ego_state_augmentation = PlannerEgoStateAugmentation(
-        normal_case={
+    case_config = {
+        "pose": {
             "probability": 1.0,
             "longitudinal_offset_range": (settings.longitudinal_offset,) * 2,
             "lateral_offset_range": (settings.lateral_offset,) * 2,
             "yaw_offset_range": (settings.yaw_offset,) * 2,
         },
-        stopped_in_intersection={
-            "probability": 1.0,
-            "stopped_speed_threshold": 0.1,
-            "longitudinal_offset_range": (settings.longitudinal_offset,) * 2,
-            "lateral_offset_range": (settings.lateral_offset,) * 2,
-            "yaw_offset_range": (settings.yaw_offset,) * 2,
-        },
-        speed={
-            "speed_scale_range": (settings.ego_speed_scale,) * 2,
-            "speed_noise_range": (0.0, 0.0),
+        "speed": {
+            "scale_range": (settings.ego_speed_scale,) * 2,
             "probability": 1.0,
         },
-        steering={
+        "steering": {
             "offset_range": (settings.steering_offset,) * 2,
             "probability": 1.0,
         },
+    }
+    ego_state_augmentation = PlannerEgoStateAugmentation(
+        normal_case=case_config,
+        stopped_in_intersection={**case_config, "stopped_speed_threshold": 0.1},
     )
     refinement = _refinement(settings)
     output = dict(frame_data)
