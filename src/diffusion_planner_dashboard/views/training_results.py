@@ -730,9 +730,13 @@ def render_training_results() -> None:
     if turn_indicator_result is not None and isinstance(planner, LoadedPlanner):
         probabilities, predicted_report, turn_indicator_seconds = turn_indicator_result
         indicator_names = {0: "Missing", 1: "Disabled", 2: "Left", 3: "Right"}
-        target_values = np.asarray(visualized_frame["turn_indicators_future"])
+        target_values = visualized_frame.get("turn_indicators_future")
         history_values = np.asarray(visualized_frame["turn_indicators"])
-        target_report = int(target_values.reshape(-1)[0])
+        target_report = (
+            int(np.asarray(target_values).reshape(-1)[0])
+            if target_values is not None
+            else None
+        )
         current_report = int(history_values.reshape(-1)[-1])
         st.subheader("Turn Indicator Prediction")
         indicator_columns = st.columns(6)
@@ -740,7 +744,10 @@ def render_training_results() -> None:
             "Prediction", indicator_names.get(predicted_report, str(predicted_report))
         )
         indicator_columns[1].metric(
-            "Ground truth", indicator_names.get(target_report, str(target_report))
+            "Ground truth",
+            "N/A"
+            if target_report is None
+            else indicator_names.get(target_report, str(target_report)),
         )
         indicator_columns[2].metric(
             "Current", indicator_names.get(current_report, str(current_report))
