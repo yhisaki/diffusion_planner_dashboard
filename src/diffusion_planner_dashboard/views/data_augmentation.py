@@ -130,7 +130,7 @@ def _render_augmentation_settings() -> AugmentationPipelineSettings:
             )
         )
         start_max_shift_steps = int(
-            st.number_input("Start maximum shift steps", 1, 30, 10, step=1)
+            st.number_input("Start maximum shift steps", 1, 30, 29, step=1)
         )
     longitudinal_offset = float(
         st.sidebar.slider(

@@ -437,7 +437,7 @@ def _render_augmentation_settings() -> tuple[
                 "Start maximum shift steps",
                 min_value=1,
                 max_value=30,
-                value=15,
+                value=29,
                 step=1,
                 disabled=not enabled or not apply_start_decision,
             )
