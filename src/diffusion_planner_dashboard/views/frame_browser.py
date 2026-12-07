@@ -13,6 +13,7 @@ from diffusion_planner_dashboard.services import (
     FrameLoader,
     load_frame_index,
 )
+from diffusion_planner_dashboard.ui.ego_hud import add_ego_hud, ego_hud_enabled
 from diffusion_planner_dashboard.ui.ego_state_chart import render_ego_state_chart
 from diffusion_planner_dashboard.ui.metadata import (
     render_index_summary,
@@ -87,7 +88,11 @@ def render_frame_browser() -> None:
         return
 
     figure = plot_frame(frame_data, options=options)
-    chart_key = f"frame-plot::{index.path}::{row.index}::{row.frame_time_ns}"
+    add_ego_hud(figure, frame_data)
+    chart_key = (
+        f"frame-plot::{index.path}::{row.index}::{row.frame_time_ns}::"
+        f"{ego_hud_enabled()}"
+    )
     figure.update_layout(
         autosize=True,
         uirevision=chart_key,

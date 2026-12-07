@@ -30,6 +30,7 @@ from diffusion_planner_dashboard.services import (
     run_onnx_inference,
     run_turn_indicator_inference,
 )
+from diffusion_planner_dashboard.ui.ego_hud import add_ego_hud, ego_hud_enabled
 from diffusion_planner_dashboard.ui.metadata import (
     render_index_summary,
     render_row_metadata,
@@ -771,8 +772,9 @@ def render_training_results() -> None:
         f"{lateral_offset}::{yaw_offset}::{ego_speed_scale}::{steering_offset}::"
         f"{remove_neighbor_agents}::{removed_neighbor_indices}::"
         f"{remove_pedestrians}::{remove_bikes}::"
-        f"{infer_future_traffic_lights}"
+        f"{infer_future_traffic_lights}::{ego_hud_enabled()}"
     )
+    add_ego_hud(figure, visualized_frame)
     figure.update_layout(autosize=True, uirevision=chart_key)
     st.plotly_chart(
         figure,

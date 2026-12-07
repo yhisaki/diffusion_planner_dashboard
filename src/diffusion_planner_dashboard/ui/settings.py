@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from diffusion_planner.visualizer import FramePlotOptions
+from diffusion_planner_dashboard.ui.ego_hud import EGO_HUD_KEY
 from diffusion_planner_dashboard.services import FrameIndex, FrameIndexRow
 
 
@@ -76,6 +77,7 @@ def render_plot_options() -> FramePlotOptions:
         goal = st.checkbox("Goal pose", value=True)
         traffic_lights = st.checkbox("Traffic lights", value=True)
         speed_limits = st.checkbox("Speed limits", value=False)
+        st.checkbox("Speed and steering HUD", value=True, key=EGO_HUD_KEY)
     return FramePlotOptions(
         show_lane_boundaries=lane_boundaries,
         show_agent_history=agent_history,

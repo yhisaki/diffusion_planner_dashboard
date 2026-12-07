@@ -28,6 +28,7 @@ from diffusion_planner_dashboard.services import (
     inspect_augmentation,
     load_frame_index,
 )
+from diffusion_planner_dashboard.ui.ego_hud import add_ego_hud, ego_hud_enabled
 from diffusion_planner_dashboard.ui.ego_state_chart import render_ego_state_chart
 from diffusion_planner_dashboard.ui.metadata import (
     render_index_summary,
@@ -419,12 +420,13 @@ def render_data_augmentation() -> None:
         f"iLQR or Frenet. Enabled: {', '.join(enabled) if enabled else 'none'}."
     )
     original_column, augmented_column = st.columns(2)
-    chart_identity = f"{index.path}::{row.index}::{settings}"
+    chart_identity = f"{index.path}::{row.index}::{settings}::{ego_hud_enabled()}"
     with original_column:
         st.subheader("Original")
         original_figure = plot_frame(
             original, options=replace(options, title="Original frame")
         )
+        add_ego_hud(original_figure, original)
         original_figure.update_layout(uirevision=f"original::{chart_identity}")
         st.plotly_chart(
             original_figure,
@@ -438,6 +440,7 @@ def render_data_augmentation() -> None:
         augmented_figure = plot_frame(
             augmented, options=replace(options, title="Augmented frame")
         )
+        add_ego_hud(augmented_figure, augmented)
         augmented_figure.update_layout(uirevision=f"augmented::{chart_identity}")
         st.plotly_chart(
             augmented_figure,
